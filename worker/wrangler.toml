@@ -4,7 +4,7 @@ compatibility_date = "2026-01-01"
 
 [vars]
 # Origen EXACTO donde vive la invitación, sin barra final. Ej.: "https://tusitio.com"
-ALLOWED_ORIGIN = ""
+ALLOWED_ORIGIN = "https://anorak1212.github.io"
 TIMEZONE = "America/Mexico_City"
 
 # Opcional pero recomendado (deduplicar y limitar por IP de forma fiable):
