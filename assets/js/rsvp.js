@@ -81,64 +81,59 @@
   function loadCardAssets() {
     if (!cardAssets) {
       cardAssets = Promise.all([
-        loadImage("assets/img/fondo-escritorio.png"),
-        loadImage("assets/img/palmera-recortada.png"),
-        loadImage("assets/img/estrella-amarilla.png")
+        loadImage("assets/img/invitacion-foto.jpg"),
+        loadImage("assets/img/fondo-escritorio.png")
       ]);
     }
     return cardAssets;
   }
-  function drawCover(ctx, im, W, H, alpha) {
+  function drawPhoto(ctx, im, W, H) {
     if (!im) return;
     var s = Math.max(W / im.width, H / im.height), w = im.width * s, h = im.height * s;
-    ctx.save(); ctx.globalAlpha = alpha; ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h); ctx.restore();
+    ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
   }
-  function drawPalm(ctx, im, mirror, W, x, y, w, h) {
-    if (!im) return;
+  function drawSticker(ctx, x, y, r, fill, ink, text, font) {
     ctx.save();
-    if (mirror) { ctx.translate(W, 0); ctx.scale(-1, 1); }
-    ctx.drawImage(im, x, y, w, h);
+    ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(x + 6, y + 6, r, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    ctx.lineWidth = 5; ctx.strokeStyle = ink; ctx.stroke();
+    ctx.fillStyle = ink; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = font;
+    ctx.fillText(text, x, y);
     ctx.restore();
-  }
-  function drawSun(ctx, im, W, H) {
-    if (!im) return;
-    var side = Math.max(W, H) * 1.18;
-    ctx.drawImage(im, (W - side) / 2, (H - side) / 2, side, side);
   }
   function drawCard(name, id, dtmf, assets) {
     var W = 1200, H = 675, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
     var ctx = cv.getContext("2d"), blue = cssVar("--blue"), black = cssVar("--black"), navy = cssVar("--navy"), yellow = cssVar("--yellow"), cream = cssVar("--cream");
     var D = dtmf ? "DTMF, Anton, Impact, sans-serif" : "Anton, Impact, sans-serif", M = "Montserrat, Arial, sans-serif";
     ctx.fillStyle = blue; ctx.fillRect(0, 0, W, H);
-    drawCover(ctx, assets[0], W, H, 0.92);
-    drawSun(ctx, assets[2], W, H);
-    drawPalm(ctx, assets[1], false, W, 230, 88, 360, 451);
-    drawPalm(ctx, assets[1], true, W, 230, 88, 360, 451);
+    drawPhoto(ctx, assets[0], W, H);
+    if (!assets[0]) drawPhoto(ctx, assets[1], W, H);
+    ctx.fillStyle = "rgba(16,45,59,0.10)"; ctx.fillRect(0, 0, W, H);
     ctx.lineWidth = 12; ctx.strokeStyle = navy; ctx.strokeRect(6, 6, W - 12, H - 12);
     ctx.lineWidth = 3; ctx.strokeStyle = cream; ctx.strokeRect(16, 16, W - 32, H - 32);
+    ctx.setLineDash([18, 10]); ctx.lineWidth = 3; ctx.strokeStyle = cream;
+    ctx.strokeRect(28, 28, W - 56, H - 56); ctx.setLineDash([]);
     ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
-    ctx.font = "800 54px " + M;
-    ctx.fillStyle = navy; ctx.fillText("ASISTENCIA CONFIRMADA", W / 2 - 3, 126);
-    ctx.fillStyle = yellow; ctx.fillText("ASISTENCIA CONFIRMADA", W / 2, 123);
-    ["--blue", "--cream", "--yellow", "--red", "--navy"].forEach(function (v, i) {
-      ctx.fillStyle = cssVar(v); ctx.fillRect(W / 2 - 150 + i * 60, 158, 54, 14);
-      ctx.lineWidth = 2; ctx.strokeStyle = black; ctx.strokeRect(W / 2 - 150 + i * 60, 158, 54, 14);
-    });
-    ctx.fillStyle = "rgba(16,45,59,0.88)"; ctx.fillRect(W / 2 - 400, 218, 800, 170);
-    ctx.lineWidth = 3; ctx.strokeStyle = cream; ctx.strokeRect(W / 2 - 400, 218, 800, 170);
-    var label = name, size = 132; ctx.font = size + "px " + D;
-    var tw = ctx.measureText(label).width; if (tw > 720) { size = Math.max(36, Math.floor(size * 720 / tw)); ctx.font = size + "px " + D; }
-    ctx.fillStyle = navy; ctx.fillText(label, W / 2 + 5, 337);
-    ctx.fillStyle = cream; ctx.fillText(label, W / 2, 332);
-    ctx.font = "800 40px " + M;
-    ctx.fillStyle = navy; ctx.fillText(String(C.title || "").toUpperCase(), W / 2 + 3, 452);
-    ctx.fillStyle = yellow; ctx.fillText(String(C.title || "").toUpperCase(), W / 2, 449);
-    ctx.font = "700 32px " + M;
-    ctx.fillStyle = navy; ctx.fillText(String(C.whenText || "").toUpperCase(), W / 2 + 3, 511);
-    ctx.fillStyle = cream; ctx.fillText(String(C.whenText || "").toUpperCase(), W / 2, 508);
-    ctx.font = "600 26px " + M;
-    ctx.fillStyle = navy; ctx.fillText("ID DE REGISTRO · " + id, W / 2 + 3, 576);
-    ctx.fillStyle = cream; ctx.fillText("ID DE REGISTRO · " + id, W / 2, 573);
+    ctx.font = "800 52px " + M;
+    ctx.fillStyle = navy; ctx.fillText("ASISTENCIA CONFIRMADA", W / 2 - 3, 104);
+    ctx.fillStyle = yellow; ctx.fillText("ASISTENCIA CONFIRMADA", W / 2, 101);
+    drawSticker(ctx, 112, 338, 62, cssVar("--red"), navy, cream, "No.22", "800 28px " + M);
+    drawSticker(ctx, 1088, 338, 62, yellow, navy, navy, "¡ASISTO!", "800 23px " + M);
+    ctx.fillStyle = "rgba(16,45,59,0.94)"; ctx.fillRect(300, 180, 600, 300);
+    ctx.lineWidth = 3; ctx.strokeStyle = cream; ctx.strokeRect(300, 180, 600, 300);
+    var label = name, size = 104; ctx.font = size + "px " + D;
+    var tw = ctx.measureText(label).width; if (tw > 520) { size = Math.max(36, Math.floor(size * 520 / tw)); ctx.font = size + "px " + D; }
+    ctx.fillStyle = navy; ctx.fillText(label, W / 2 + 5, 330);
+    ctx.fillStyle = cream; ctx.fillText(label, W / 2, 325);
+    ctx.font = "800 30px " + M;
+    ctx.fillStyle = navy; ctx.fillText(String(C.title || "").toUpperCase(), W / 2 + 3, 390);
+    ctx.fillStyle = yellow; ctx.fillText(String(C.title || "").toUpperCase(), W / 2, 387);
+    ctx.font = "700 26px " + M;
+    ctx.fillStyle = navy; ctx.fillText(String(C.whenText || "").toUpperCase(), W / 2 + 3, 435);
+    ctx.fillStyle = cream; ctx.fillText(String(C.whenText || "").toUpperCase(), W / 2, 432);
+    ctx.font = "600 24px " + M;
+    ctx.fillStyle = navy; ctx.fillText("ID DE REGISTRO · " + id, W / 2 + 3, 466);
+    ctx.fillStyle = cream; ctx.fillText("ID DE REGISTRO · " + id, W / 2, 463);
     return new Promise(function (ok, no) { cv.toBlob(function (b) { b ? ok(b) : no(new Error("toBlob")); }, "image/png"); });
   }
   function buildPreview(name, id) {
