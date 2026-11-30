@@ -92,12 +92,12 @@
     var s = Math.max(W / im.width, H / im.height), w = im.width * s, h = im.height * s;
     ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
   }
-  function drawSticker(ctx, x, y, r, fill, ink, text, font) {
+  function drawSticker(ctx, x, y, r, fill, ink, textInk, text, font) {
     ctx.save();
     ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(x + 6, y + 6, r, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
     ctx.lineWidth = 5; ctx.strokeStyle = ink; ctx.stroke();
-    ctx.fillStyle = ink; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = font;
+    ctx.fillStyle = textInk; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = font;
     ctx.fillText(text, x, y);
     ctx.restore();
   }
