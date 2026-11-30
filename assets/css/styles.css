@@ -1,6 +1,6 @@
 
 /* Fuentes locales en fonts.css. Licencia DTMF en fonts/LICENSE-DTMF.txt. */
-:root{--blue:#3B96C5;--red:#FF0A36;--cream:#FEF5DB;--yellow:#FAEB2C;--lime:#A8D85A;--navy:#102D3B;
+:root{--blue:#3B96C5;--red:#D6062F;--cream:#FEF5DB;--yellow:#FAEB2C;--lime:#A8D85A;--navy:#102D3B;
 --f-display:'DTMF','Anton',Impact,sans-serif;--f-sub:'Montserrat',Arial,sans-serif;--f-script:'Caveat',cursive;--f-body:'Inter',system-ui,sans-serif;--ease-out:cubic-bezier(.23,1,.32,1);--fs-name:clamp(30px,6vw,56px)}
 *{box-sizing:border-box;margin:0}
 html{height:100%}

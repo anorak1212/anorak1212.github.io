@@ -1,5 +1,5 @@
 # Paquete invitacion
-# Generado: 2026-11-29 23:37:49
+# Generado: 2026-11-29 23:46:49
 # Origen: invitacion.html
 
 6bdb29176ea45763f335d5c7b60ec883feb814355584a02fa865a070038432b7  .gitignore
@@ -26,8 +26,8 @@ ff7cb1be774a2092268d51f67946b85b98157f271308742b02791a4cb7bf6e37  assets/audio/m
 8b120130bcf00f8a004ccaa8cd5ea0d1e3328efeea51cc2d44fd54de0b02d290  assets/audio/musica-18.mp3
 2ef84b5c859ed061f6839614992a0c53a464ae099fee0c0f0543358e94dae0db  assets/audio/musica-19.mp3
 77f809c39fb6331ca0adf816a479236aa8dc2f856b50cb3264c12572bd1b08e0  assets/css/fonts.css
-85f8d07407b3d3266989bf2f2b2c1223033cc912f3211d0655ddeed4c67dc080  assets/css/styles.css
-d05cb5f619f7ef8c19d11a69f6100dd727d362ed260c466c298e8719dda02911  assets/docs/el-ultimo-baile.ics
+8645885821aea52c8dd4f78689f772d38b1b8aa3e7bd57f5c90813bd293b9021  assets/css/styles.css
+1caac52844cc6bae6c4bc6710ff5d38cf02c15353d101f9dd3a0e8c6812593cb  assets/docs/el-ultimo-baile.ics
 daa852f41b9fad77d6d6f2944f2e94dd4dcd3e2a9fd8467dabe774af3f830add  assets/docs/ubicacion.kml
 f8a28880cf0afce4531d02af2da2b3120e9743720f9f3808e0d0b4448315b106  assets/fonts/DtMF-Regular.ttf
 8c70bd79af2d74b4fce0eef47beda62ad3019b70e9117b1ca9a9e6ae6afd8ff7  assets/fonts/LICENSE-DTMF.txt
@@ -76,7 +76,7 @@ cd7da4a129f6632d1f202fc2bc7e476931f844c88a2d84df1f418a1bb9f828d4  assets/js/name
 9e4cabd897d633b20dd0d0306a6ee3fef19b183bdb4004ac786aaa90b11c27ab  assets/js/reveal.js
 8c154f59e726d353316a0a6bf3fac43c81c99aae4c9d7d30d0d1362c136621e2  assets/js/rsvp.js
 6e94ee53fad8f65ba3964cc95c1084f9a539955f0460f2c9504bf2945253e1a2  assets/js/spotify-audio.js
-9367794e03e5c50695f1738981dfc5ebe384b8958bd5e8b4dfaeec2777ec9da8  index.html
+f70614e015ca41c634f5543bb989bee0c874107e08faf3086e63e1f31fffb915  index.html
 f9b9870eff07c3cf60e8feeea9666032d4f57edbbab88454ae4bd6824ff75100  tests/calendar.test.mjs
 6ad68b54f953d3bdb338b5107f4e98bf9c08a97632d9426db755897623c0f02e  tests/music-ios.test.mjs
 52a6e57a4de05a8e5e5955ba323d618c19c1b1d541c9c281b62cab9f8c247f08  tests/name-filter.test.js
