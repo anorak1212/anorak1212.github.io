@@ -20,7 +20,7 @@ invitacion/
 │  ├─ css/        estilos y @font-face locales
 │  ├─ audio/      19 MP3, LEEME.txt y NOMBRES.txt con la correspondencia
 │  ├─ fonts/      DTMF, Google Fonts y sus licencias
-│  ├─ img/        imágenes activas y fuentes originales
+│  ├─ img/        imágenes activas, recortes del comprobante en card/ y fuentes originales
 │  ├─ js/         configuración, filtro, confirmación, ICS, calendario, mapa y selector de mapas, cintas, contador, revelado, entrada y música
 │  ├─ docs/       KML de respaldo y el .ics estático para iPhone
 │  └─ tests/      pruebas del filtro, del Worker y de música en iOS
@@ -91,7 +91,7 @@ El mapa incrustado necesita conexión; el resto de recursos son locales.
 
 Archivos: `assets/js/rsvp.js` (panel, envío, PNG), `assets/js/name-filter.js` (filtro compartido), `worker/` (Worker + instrucciones en `worker/LEEME.txt`) y `tools/set-endpoint.py`.
 
-Flujo: el visitante escribe su nombre y apellido → validación local → `POST` a `rsvpEndpoint` con `{ name, surname, clientId, whenText, ts }` → el Worker valida de nuevo, limita por IP, deduplica por `clientId`, envía a Telegram (nombre, apellido, ID, fecha y hora) y responde `{ ok:true, id, name, surname, whenText }` → recién entonces se guardan `invitacion_rsvp_confirmado`, `invitacion_rsvp_nombre` e `invitacion_rsvp_id` y se dibuja el PNG de 1200×675 usando la foto original del festejado como fondo, con el nombre de quien confirma sobre una placa navy, dos stickers laterales, borde navy y crema con línea discontinua interior; los colores se leen de las variables CSS. El `clientId` (`invitacion_rsvp_cid`) se conserva para reintentos. Sin `rsvpEndpoint`, el panel avisa que la confirmación no está disponible y no confirma nada. Una confirmación guardada por una versión anterior, sin ID de servidor, se trata como no confirmada.
+Flujo: el visitante escribe su nombre y apellido → validación local → `POST` a `rsvpEndpoint` con `{ name, surname, clientId, whenText, ts }` → el Worker valida de nuevo, limita por IP, deduplica por `clientId`, envía a Telegram (nombre, apellido, ID, fecha y hora) y responde `{ ok:true, id, name, surname, whenText }` → recién entonces se guardan `invitacion_rsvp_confirmado`, `invitacion_rsvp_nombre` e `invitacion_rsvp_id` y se dibuja el PNG de 1200×675 con fondo azul y tramado de puntitos, marco crema con línea interior navy, stickers recortados a los lados, sol de picos y palmeras detrás del nombre, fecha del evento y Snoopy en carta centrado abajo; sólo aparecen el nombre de quien confirma, la fecha y `FIESTA DE CUMPLEAÑOS`, sin lugar ni dirección. El lienzo se renderiza a 2x y se reduce a 1200×675; los recortes con sombra dura viven en `assets/img/card/` y los colores se leen de las variables CSS. El `clientId` (`invitacion_rsvp_cid`) se conserva para reintentos. Sin `rsvpEndpoint`, el panel avisa que la confirmación no está disponible y no confirma nada. Una confirmación guardada por una versión anterior, sin ID de servidor, se trata como no confirmada.
 
 Pruebas: `node tests/name-filter.test.js`, `node tests/worker.test.mjs` y `node tests/music-ios.test.mjs`.
 

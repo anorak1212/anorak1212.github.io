@@ -61,7 +61,7 @@
   }
   function slug(n) { return String(n).replace(/[^A-Z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "INVITADO"; }
 
-  /* ---------- PNG 1200×675 ---------- */
+  /* ---------- PNG 1200×675, lienzo interno a 2x ---------- */
   function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
   function fontsReady() {
     var ok = true;
@@ -73,6 +73,7 @@
   function loadImage(src) {
     return new Promise(function (ok) {
       var im = new Image();
+      im.crossOrigin = "anonymous";
       im.onload = function () { ok(im); };
       im.onerror = function () { ok(null); };
       im.src = src;
@@ -80,68 +81,141 @@
   }
   function loadCardAssets() {
     if (!cardAssets) {
+      var base = "assets/img/card/";
       cardAssets = Promise.all([
-        loadImage("assets/img/invitacion-foto.jpg"),
-        loadImage("assets/img/fondo-escritorio.png")
+        loadImage(base + "card-sol.png"),
+        loadImage(base + "card-palmeras.png"),
+        loadImage(base + "card-snoopy.png"),
+        loadImage(base + "card-pulpo.png"),
+        loadImage(base + "card-tortuga.png"),
+        loadImage(base + "card-tiburon.png"),
+        loadImage(base + "card-camaras.png"),
+        loadImage(base + "card-medusa.png")
       ]);
     }
     return cardAssets;
   }
-  function drawPhoto(ctx, im, W, H) {
-    if (!im) return;
-    var s = Math.max(W / im.width, H / im.height), w = im.width * s, h = im.height * s;
-    ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
+  function roundPath(ctx, x, y, w, h, r) {
+    var k = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + k, y);
+    ctx.lineTo(x + w - k, y); ctx.quadraticCurveTo(x + w, y, x + w, y + k);
+    ctx.lineTo(x + w, y + h - k); ctx.quadraticCurveTo(x + w, y + h, x + w - k, y + h);
+    ctx.lineTo(x + k, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - k);
+    ctx.lineTo(x, y + k); ctx.quadraticCurveTo(x, y, x + k, y);
+    ctx.closePath();
   }
-  function drawSticker(ctx, x, y, r, fill, ink, textInk, text, font) {
+  function halftone(ctx, W, H) {
     ctx.save();
-    ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(x + 6, y + 6, r, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
-    ctx.lineWidth = 5; ctx.strokeStyle = ink; ctx.stroke();
-    ctx.fillStyle = textInk; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = font;
-    ctx.fillText(text, x, y);
+    ctx.fillStyle = "rgba(16,45,59,.14)";
+    for (var y = 0; y < H; y += 7) for (var x = 0; x < W; x += 7) { ctx.beginPath(); ctx.arc(x, y, 1, 0, Math.PI * 2); ctx.fill(); }
+    ctx.fillStyle = "rgba(254,245,219,.12)";
+    for (var y2 = 4; y2 < H; y2 += 11) for (var x2 = 3; x2 < W; x2 += 11) { ctx.beginPath(); ctx.arc(x2, y2, 1.5, 0, Math.PI * 2); ctx.fill(); }
     ctx.restore();
   }
+  function drawFit(ctx, im, cx, cy, maxW, maxH) {
+    if (!im) return;
+    var s = Math.min(maxW / im.width, maxH / im.height), w = im.width * s, h = im.height * s;
+    ctx.drawImage(im, cx - w / 2, cy - h / 2, w, h);
+  }
+  function ribbonPath(ctx, x, y, w, h) {
+    var n = 16, m = h / 2;
+    ctx.beginPath();
+    ctx.moveTo(x + n, y); ctx.lineTo(x + w - n, y); ctx.lineTo(x + w, y + m);
+    ctx.lineTo(x + w - n, y + h); ctx.lineTo(x + n, y + h); ctx.lineTo(x, y + m);
+    ctx.closePath();
+  }
+  function trackedWidth(ctx, text, spacing) {
+    var chars = String(text).split(""), total = 0;
+    for (var i = 0; i < chars.length; i++) total += ctx.measureText(chars[i]).width;
+    return total + Math.max(0, chars.length - 1) * spacing;
+  }
+  function paintTracked(ctx, text, x, y, spacing, mode) {
+    var chars = String(text).split(""), widths = [], total = 0, i;
+    for (i = 0; i < chars.length; i++) { widths.push(ctx.measureText(chars[i]).width); total += widths[i]; }
+    total += Math.max(0, chars.length - 1) * spacing;
+    var cursor = x - total / 2;
+    for (i = 0; i < chars.length; i++) {
+      if (mode === "stroke") ctx.strokeText(chars[i], cursor, y); else ctx.fillText(chars[i], cursor, y);
+      cursor += widths[i] + spacing;
+    }
+  }
+  function fitTracked(ctx, text, maxW, startSize, family, spacing) {
+    var size = startSize;
+    while (size > 32) {
+      ctx.font = size + "px " + family;
+      if (trackedWidth(ctx, text, spacing) <= maxW) break;
+      size -= 4;
+    }
+    ctx.font = size + "px " + family;
+    return size;
+  }
   function drawCard(name, id, dtmf, assets) {
-    var W = 1200, H = 675, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
-    var ctx = cv.getContext("2d"), blue = cssVar("--blue"), black = cssVar("--black"), navy = cssVar("--navy"), yellow = cssVar("--yellow"), cream = cssVar("--cream");
+    var SCALE = 2, LW = 1200, LH = 675, W = LW * SCALE, H = LH * SCALE;
+    var hi = document.createElement("canvas"); hi.width = W; hi.height = H;
+    var ctx = hi.getContext("2d"); ctx.scale(SCALE, SCALE);
+    var blue = cssVar("--blue"), black = cssVar("--black"), navy = cssVar("--navy"), yellow = cssVar("--yellow"), cream = cssVar("--cream");
+    var ribbonRed = "#FF0A36";
     var D = dtmf ? "DTMF, Anton, Impact, sans-serif" : "Anton, Impact, sans-serif", M = "Montserrat, Arial, sans-serif";
-    ctx.fillStyle = blue; ctx.fillRect(0, 0, W, H);
-    drawPhoto(ctx, assets[0], W, H);
-    if (!assets[0]) drawPhoto(ctx, assets[1], W, H);
-    ctx.fillStyle = "rgba(16,45,59,0.10)"; ctx.fillRect(0, 0, W, H);
-    ctx.lineWidth = 12; ctx.strokeStyle = navy; ctx.strokeRect(6, 6, W - 12, H - 12);
-    ctx.lineWidth = 3; ctx.strokeStyle = cream; ctx.strokeRect(16, 16, W - 32, H - 32);
-    ctx.setLineDash([18, 10]); ctx.lineWidth = 3; ctx.strokeStyle = cream;
-    ctx.strokeRect(28, 28, W - 56, H - 56); ctx.setLineDash([]);
-    ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
-    ctx.font = "800 52px " + M;
-    ctx.fillStyle = navy; ctx.fillText("ASISTENCIA CONFIRMADA", W / 2 - 3, 104);
-    ctx.fillStyle = yellow; ctx.fillText("ASISTENCIA CONFIRMADA", W / 2, 101);
-    drawSticker(ctx, 112, 338, 62, cssVar("--red"), navy, cream, "No.22", "800 28px " + M);
-    drawSticker(ctx, 1088, 338, 62, yellow, navy, navy, "¡ASISTO!", "800 23px " + M);
-    ctx.fillStyle = "rgba(16,45,59,0.94)"; ctx.fillRect(300, 180, 600, 300);
-    ctx.lineWidth = 3; ctx.strokeStyle = cream; ctx.strokeRect(300, 180, 600, 300);
-    var label = name, size = 104; ctx.font = size + "px " + D;
-    var tw = ctx.measureText(label).width; if (tw > 520) { size = Math.max(36, Math.floor(size * 520 / tw)); ctx.font = size + "px " + D; }
-    ctx.fillStyle = navy; ctx.fillText(label, W / 2 + 5, 330);
-    ctx.fillStyle = cream; ctx.fillText(label, W / 2, 325);
-    ctx.font = "800 30px " + M;
-    ctx.fillStyle = navy; ctx.fillText(String(C.title || "").toUpperCase(), W / 2 + 3, 390);
-    ctx.fillStyle = yellow; ctx.fillText(String(C.title || "").toUpperCase(), W / 2, 387);
-    ctx.font = "700 26px " + M;
-    ctx.fillStyle = navy; ctx.fillText(String(C.whenText || "").toUpperCase(), W / 2 + 3, 435);
-    ctx.fillStyle = cream; ctx.fillText(String(C.whenText || "").toUpperCase(), W / 2, 432);
-    ctx.font = "600 24px " + M;
-    ctx.fillStyle = navy; ctx.fillText("ID DE REGISTRO · " + id, W / 2 + 3, 466);
-    ctx.fillStyle = cream; ctx.fillText("ID DE REGISTRO · " + id, W / 2, 463);
-    return new Promise(function (ok, no) { cv.toBlob(function (b) { b ? ok(b) : no(new Error("toBlob")); }, "image/png"); });
+    ctx.fillStyle = blue; ctx.fillRect(0, 0, LW, LH);
+    halftone(ctx, LW, LH);
+
+    ctx.save();
+    ctx.lineWidth = 12; ctx.strokeStyle = cream; roundPath(ctx, 12, 12, LW - 24, LH - 24, 30); ctx.stroke();
+    ctx.lineWidth = 3; ctx.strokeStyle = navy; roundPath(ctx, 27, 27, LW - 54, LH - 54, 24); ctx.stroke();
+    ctx.restore();
+
+    var sides = [
+      { im: assets[3], cx: 120, cy: 245, w: 190, h: 190, rot: -0.10 },
+      { im: assets[4], cx: 96, cy: 435, w: 180, h: 180, rot: 0.08 },
+      { im: assets[5], cx: 205, cy: 555, w: 150, h: 150, rot: -0.06 },
+      { im: assets[6], cx: 1078, cy: 235, w: 190, h: 160, rot: 0.09 },
+      { im: assets[7], cx: 1105, cy: 425, w: 180, h: 180, rot: -0.08 }
+    ];
+    for (var i = 0; i < sides.length; i++) {
+      var s = sides[i]; ctx.save(); ctx.translate(s.cx, s.cy); ctx.rotate(s.rot); drawFit(ctx, s.im, 0, 0, s.w, s.h); ctx.restore();
+    }
+
+    ctx.save();
+    ctx.translate(5, 5); ribbonPath(ctx, (LW - 430) / 2, 52, 430, 52); ctx.fillStyle = navy; ctx.fill(); ctx.restore();
+    ribbonPath(ctx, (LW - 430) / 2, 52, 430, 52); ctx.fillStyle = ribbonRed; ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = navy; ctx.stroke();
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    ctx.font = "800 24px " + M;
+    ctx.fillStyle = navy; paintTracked(ctx, "FIESTA DE CUMPLEAÑOS", LW / 2 + 3, 87, 3, "fill");
+    ctx.fillStyle = cream; paintTracked(ctx, "FIESTA DE CUMPLEAÑOS", LW / 2, 84, 3, "fill");
+
+    drawFit(ctx, assets[1], 600, 315, 600, 350);
+    drawFit(ctx, assets[0], 600, 285, 390, 390);
+
+    var person = String(name || "").toUpperCase();
+    var nameSize = fitTracked(ctx, person, 560, 104, D, 4);
+    ctx.lineJoin = "round"; ctx.lineWidth = 10; ctx.strokeStyle = navy;
+    ctx.fillStyle = black; paintTracked(ctx, person, LW / 2 + 6, 307 + 6, 4, "fill");
+    paintTracked(ctx, person, LW / 2, 307, 4, "stroke");
+    ctx.fillStyle = cream; paintTracked(ctx, person, LW / 2, 307, 4, "fill");
+
+    var dateText = String(C.whenText || "").toUpperCase();
+    fitTracked(ctx, dateText, 620, 46, D, 2);
+    ctx.lineWidth = 7; ctx.strokeStyle = navy;
+    ctx.fillStyle = black; paintTracked(ctx, dateText, LW / 2 + 4, 404 + 4, 2, "fill");
+    paintTracked(ctx, dateText, LW / 2, 404, 2, "stroke");
+    ctx.fillStyle = cream; paintTracked(ctx, dateText, LW / 2, 404, 2, "fill");
+
+    drawFit(ctx, assets[2], 600, 540, 190, 170);
+
+    var out = document.createElement("canvas"); out.width = LW; out.height = LH;
+    var finalCtx = out.getContext("2d");
+    finalCtx.imageSmoothingEnabled = true; finalCtx.imageSmoothingQuality = "high";
+    finalCtx.drawImage(hi, 0, 0, LW, LH);
+    return new Promise(function (ok, no) { out.toBlob(function (b) { b ? ok(b) : no(new Error("toBlob")); }, "image/png"); });
   }
   function buildPreview(name, id) {
     revokePreview();
     return Promise.all([fontsReady(), loadCardAssets()]).then(function (r) { return drawCard(name, id, r[0], r[1]); }).then(function (blob) {
       if (panel.hidden || receipt.hidden) return;
       blobUrl = URL.createObjectURL(blob);
-      preview.alt = "Invitación confirmada de " + name + ", ID " + id;
+      preview.alt = "Invitación de cumpleaños para " + name;
       preview.src = blobUrl; preview.hidden = false; download.hidden = false;
       download.onclick = function () {
         var a = document.createElement("a"); a.href = blobUrl; a.download = "invitacion-" + slug(name) + ".png";
