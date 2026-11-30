@@ -82,7 +82,8 @@
     if (!cardAssets) {
       cardAssets = Promise.all([
         loadImage("assets/img/fondo-escritorio.png"),
-        loadImage("assets/img/palmera-recortada.png")
+        loadImage("assets/img/palmera-recortada.png"),
+        loadImage("assets/img/estrella-amarilla.png")
       ]);
     }
     return cardAssets;
@@ -92,12 +93,17 @@
     var s = Math.max(W / im.width, H / im.height), w = im.width * s, h = im.height * s;
     ctx.save(); ctx.globalAlpha = alpha; ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h); ctx.restore();
   }
-  function drawPalm(ctx, im, mirror, W) {
+  function drawPalm(ctx, im, mirror, W, x, y, w, h) {
     if (!im) return;
     ctx.save();
     if (mirror) { ctx.translate(W, 0); ctx.scale(-1, 1); }
-    ctx.drawImage(im, -170, 105, 430, 539);
+    ctx.drawImage(im, x, y, w, h);
     ctx.restore();
+  }
+  function drawSun(ctx, im, W, H) {
+    if (!im) return;
+    var side = Math.max(W, H) * 1.18;
+    ctx.drawImage(im, (W - side) / 2, (H - side) / 2, side, side);
   }
   function drawCard(name, id, dtmf, assets) {
     var W = 1200, H = 675, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
@@ -105,8 +111,9 @@
     var D = dtmf ? "DTMF, Anton, Impact, sans-serif" : "Anton, Impact, sans-serif", M = "Montserrat, Arial, sans-serif";
     ctx.fillStyle = blue; ctx.fillRect(0, 0, W, H);
     drawCover(ctx, assets[0], W, H, 0.92);
-    drawPalm(ctx, assets[1], false, W);
-    drawPalm(ctx, assets[1], true, W);
+    drawSun(ctx, assets[2], W, H);
+    drawPalm(ctx, assets[1], false, W, 230, 88, 360, 451);
+    drawPalm(ctx, assets[1], true, W, 230, 88, 360, 451);
     ctx.lineWidth = 12; ctx.strokeStyle = navy; ctx.strokeRect(6, 6, W - 12, H - 12);
     ctx.lineWidth = 3; ctx.strokeStyle = cream; ctx.strokeRect(16, 16, W - 32, H - 32);
     ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
