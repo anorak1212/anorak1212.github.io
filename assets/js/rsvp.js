@@ -223,7 +223,7 @@
     var front = document.createElement("div");
     front.style.cssText = "position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:42px;";
     var introScript = document.createElement("div");
-    introScript.textContent = "estás invitado";
+    introScript.textContent = "te invito";
     introScript.style.cssText = "margin-bottom:8px;font-family:var(--f-script);font-weight:700;font-size:34px;line-height:1;color:" + cream + ";text-shadow:4px 5px 0 var(--navy,#102D3B);transform:rotate(-3deg);white-space:nowrap;";
     front.appendChild(introScript);
     var nameBox = document.createElement("div");
