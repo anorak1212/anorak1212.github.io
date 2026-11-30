@@ -1,5 +1,5 @@
 # Paquete invitacion
-# Generado: 2026-11-30 00:56:41
+# Generado: 2026-11-30 00:58:21
 # Origen: invitacion.html
 
 6bdb29176ea45763f335d5c7b60ec883feb814355584a02fa865a070038432b7  .gitignore
@@ -85,7 +85,6 @@ ffc3982c86250f3e5c954f696d5756f4e212408d6084db8e05fe9e039e81768e  assets/js/musi
 cd7da4a129f6632d1f202fc2bc7e476931f844c88a2d84df1f418a1bb9f828d4  assets/js/name-filter.js
 9e4cabd897d633b20dd0d0306a6ee3fef19b183bdb4004ac786aaa90b11c27ab  assets/js/reveal.js
 18e14bbc85662f720ae82c49a60b090c7930bce9ce1a8115d60f02670102891d  assets/js/rsvp.js
-145c16c718300e59fa21fb85aa3cc8fa0b2542027cf9ac238446a9edcf025249  assets/js/rsvp.js005039
 6e94ee53fad8f65ba3964cc95c1084f9a539955f0460f2c9504bf2945253e1a2  assets/js/spotify-audio.js
 f70614e015ca41c634f5543bb989bee0c874107e08faf3086e63e1f31fffb915  index.html
 f9b9870eff07c3cf60e8feeea9666032d4f57edbbab88454ae4bd6824ff75100  tests/calendar.test.mjs
