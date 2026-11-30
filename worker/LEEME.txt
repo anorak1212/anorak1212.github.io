@@ -1,0 +1,27 @@
+BACKEND DE CONFIRMACIONES (Cloudflare Worker + bot de Telegram)
+
+Lo que necesitas (gratis): cuenta de Cloudflare, Node.js y un bot de Telegram.
+
+1. Telegram: habla con @BotFather, /newbot, copia el TOKEN. Abre tu bot y escribe /start.
+   Tu chat id: abre https://api.telegram.org/bot<TOKEN>/getUpdates y busca "chat":{"id": NUMERO.
+2. En esta carpeta (worker/):
+     npx wrangler login
+     npx wrangler secret put TELEGRAM_BOT_TOKEN      (pega el token)
+     npx wrangler secret put TELEGRAM_CHAT_ID        (pega tu chat id)
+   Edita wrangler.toml: ALLOWED_ORIGIN = "https://donde-publicas-la-invitacion"
+   (Recomendado) crea el KV y descomenta el bloque [[kv_namespaces]].
+     npx wrangler deploy
+   Te da una URL tipo https://invitacion-rsvp.TU-USUARIO.workers.dev
+3. En la raiz de la invitacion:
+     python tools/set-endpoint.py https://invitacion-rsvp.TU-USUARIO.workers.dev
+   Eso escribe rsvpEndpoint en assets/js/config.js y agrega solo ese origen a connect-src de la CSP.
+4. Publica la invitacion en el MISMO origen que pusiste en ALLOWED_ORIGIN y prueba una confirmacion.
+
+Contrato (POST JSON { name, surname, clientId, whenText, ts }):
+  200/201 { ok:true, id, name, surname, whenText } | 400 | 403 | 429 | 500 { ok:false, error:"..." }
+
+Notas:
+- Los secretos solo viven en Cloudflare. Nada de esto va en la pagina.
+- Sin KV, el limite por IP y la deduplicacion funcionan en memoria (se pierden al reiniciar el Worker).
+- Abrir la invitacion con doble clic (file://) no sirve para confirmar: el navegador manda origen "null" y el Worker lo rechaza.
+- Cada mensaje en Telegram lleva nombre, apellido, ID, fecha y hora. Esa conversacion es tu lista.

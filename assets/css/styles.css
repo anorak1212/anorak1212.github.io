@@ -1,0 +1,267 @@
+
+/* Fuentes locales en fonts.css. Licencia DTMF en fonts/LICENSE-DTMF.txt. */
+:root{--blue:#3B96C5;--red:#FF0A36;--cream:#FEF5DB;--yellow:#FAEB2C;--lime:#A8D85A;--navy:#102D3B;
+--f-display:'DTMF','Anton',Impact,sans-serif;--f-sub:'Montserrat',Arial,sans-serif;--f-script:'Caveat',cursive;--f-body:'Inter',system-ui,sans-serif;--ease-out:cubic-bezier(.23,1,.32,1);--fs-name:clamp(30px,6vw,56px)}
+*{box-sizing:border-box;margin:0}
+html{height:100%}
+body{background:var(--blue);color:var(--navy);font-family:var(--f-body);text-align:center;
+background-image:url('../img/fondo-escritorio.png'),radial-gradient(rgba(16,45,59,.14) 1px,transparent 1.5px),radial-gradient(rgba(254,245,219,.12) 1px,transparent 1.5px);background-size:1440px 1500px,7px 7px,11px 11px;background-position:0 0,0 0,3px 4px;background-repeat:repeat,repeat,repeat}
+.strip{background:var(--red);color:var(--cream);border-bottom:4px solid var(--navy);overflow:hidden;white-space:nowrap;padding-top:env(safe-area-inset-top,0)}
+.strip.y{background:var(--yellow);color:var(--navy);border-block:4px solid var(--navy);margin-top:clamp(32px,6vw,64px)}
+.strip span{display:inline-block;font-family:var(--f-display);font-size:clamp(18px,3.4vw,30px);text-transform:uppercase;padding:8px 0;}
+
+.wrap{max-width:900px;margin:0 auto;padding:clamp(28px,5vw,64px) clamp(10px,3vw,40px) 40px}
+.script{font-family:var(--f-script);font-size:clamp(30px,6vw,56px);color:var(--cream);display:inline-block;transform:rotate(-3deg);text-shadow:3px 3px 0 var(--navy)}
+/* DTMF tiene avances más anchos que Anton: los topes evitan desbordes. */
+h1{font-family:var(--f-display);font-weight:400;line-height:.84;text-transform:none;color:var(--lime);margin:6px 0 0;
+font-size:clamp(52px,19vw,178px);-webkit-text-stroke:2px var(--navy);paint-order:stroke fill;text-shadow:7px 7px 0 var(--navy)}
+.h1-sub{display:block;font-family:var(--f-script);font-size:clamp(30px,6vw,56px);font-weight:700;color:var(--cream);text-transform:none;-webkit-text-stroke:0;text-shadow:2px 2px 0 var(--navy);transform:rotate(-1deg);margin-top:.14em;line-height:1}
+.stage{position:relative;width:min(100%,520px);margin:62px auto 0;--star:polygon(50% 0,57% 11%,70% 4%,73% 18%,88% 14%,85% 29%,100% 33%,91% 45%,100% 57%,86% 61%,90% 76%,75% 75%,72% 91%,59% 84%,50% 100%,41% 84%,28% 91%,25% 75%,10% 76%,14% 61%,0 57%,9% 45%,0 33%,15% 29%,12% 14%,27% 18%,30% 4%,43% 11%);--palm:url('../img/palmera-recortada.png')}
+.burst{position:absolute;inset:6% -6% 2%;z-index:0;background:var(--yellow);clip-path:var(--star);transform:rotate(6deg);filter:drop-shadow(6px 6px 0 var(--navy))}
+.stage .main-photo{position:relative;z-index:3;width:100%;height:auto;display:block;filter:drop-shadow(3px 0 0 var(--cream)) drop-shadow(5px 5px 0 var(--navy))}
+/* Palmeras completas, sin recorte: PNG con fondo transparente y neón intacto. */
+.palm{position:absolute;z-index:2;aspect-ratio:620/777;background-image:var(--palm);background-size:contain;background-repeat:no-repeat;background-position:center;pointer-events:none}
+.palm-l{left:-26%;top:1%;width:68%;transform:rotate(-7deg)}
+.palm-r{right:-26%;top:1%;width:68%;transform:scaleX(-1) rotate(-7deg)}
+@media(max-width:600px){.burst{inset:6% 0 2%;transform:none}.palm-l{left:0;top:2%;width:58%;transform:none}.palm-r{right:0;top:2%;width:58%;transform:scaleX(-1)}}
+@media(min-width:601px){.stage{margin-top:85px}}
+.sticker{position:absolute;z-index:4;display:grid;place-items:center;font-family:var(--f-sub);font-weight:800;text-transform:uppercase;border:4px solid var(--navy);box-shadow:4px 4px 0 var(--navy);line-height:1.05}
+.s1{left:auto;right:30px;top:calc(10% - 105px);bottom:auto;width:clamp(90px,17vw,130px);aspect-ratio:1;background:var(--red);color:var(--cream);border-radius:50%;transform:rotate(14deg);font-size:clamp(16px,2.8vw,24px);text-transform:none;text-shadow:2px 2px 0 var(--navy)}
+.name{display:inline-block;margin-top:28px;background:var(--navy);border:4px solid var(--navy);box-shadow:6px 6px 0 var(--cream);padding:10px 26px;font-family:var(--f-display);font-size:var(--fs-name);text-transform:uppercase;color:var(--cream);transform:rotate(1.5deg)}
+.timer{margin:clamp(32px,6vw,64px) auto 0;background:var(--yellow);border:4px solid var(--navy);padding:clamp(18px,3vw,34px);box-shadow:10px 10px 0 var(--navy)}
+.timer h2{font-family:var(--f-display);font-weight:400;font-size:var(--fs-name);color:var(--red);text-transform:uppercase;line-height:1}
+.cells{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,2vw,18px);margin-top:18px}
+.cell{border:3px solid var(--navy);background:var(--blue);padding:12px 2px 8px}
+
+.cell b{display:block;font-family:var(--f-display);font-weight:400;font-size:clamp(48px,11vw,104px);line-height:1;color:var(--cream);text-shadow:3px 3px 0 var(--navy)}
+.cell i{font-family:var(--f-sub);font-style:normal;font-weight:800;font-size:clamp(13px,2.2vw,18px);text-transform:uppercase;color:var(--cream)}
+.ubi{margin:clamp(32px,6vw,56px) auto 0;background:var(--yellow);border:4px solid var(--navy);box-shadow:10px 10px 0 var(--navy);padding:clamp(20px,4vw,36px)}
+.ubi h2{font-family:var(--f-display);font-weight:400;font-size:var(--fs-name);color:var(--navy);text-transform:uppercase;line-height:1}
+.ubi p{font-family:var(--f-sub);font-weight:800;font-size:clamp(20px,4vw,28px);text-transform:uppercase;margin-top:8px}
+.map-frame{position:relative;margin-top:16px;aspect-ratio:16/10;border:4px solid var(--navy);background:var(--cream);box-shadow:6px 6px 0 var(--navy);overflow:hidden}
+.map-frame iframe{display:block;width:100%;height:100%;border:0}
+.ubi .actions{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:20px}
+.btn{display:inline-block;margin:40px 0 20px;background:var(--red);color:var(--cream);font-family:var(--f-display);font-size:var(--fs-name);line-height:1.05;text-transform:uppercase;text-decoration:none;padding:14px 28px;border:4px solid var(--navy);box-shadow:7px 7px 0 var(--navy);max-width:100%;white-space:normal;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(4px,4px);box-shadow:3px 3px 0 var(--navy);background:var(--yellow);color:var(--navy)}
+.btn:active{transform:translate(7px,7px);box-shadow:0 0 0 var(--navy)}
+.btn:focus-visible{outline:4px solid var(--yellow);outline-offset:4px}
+.ubi .actions .btn{margin:0;cursor:pointer}
+.ubi .btn:hover{background:var(--navy);color:var(--yellow)}
+.ubi .btn:focus-visible{outline-color:var(--red)}
+/* La paleta se lee junta: cinco muestras con el mismo borde que el resto de piezas. */
+.palette{display:flex;gap:6px;justify-content:center;margin-top:14px}
+.palette i{width:28px;height:10px;border:2px solid var(--navy);box-shadow:2px 2px 0 var(--navy)}
+.palette i:nth-child(1){background:var(--blue)}
+.palette i:nth-child(2){background:var(--cream)}
+.palette i:nth-child(3){background:var(--yellow)}
+.palette i:nth-child(4){background:var(--red)}
+.palette i:nth-child(5){background:var(--lime)}
+/* Dígitos con ancho fijo: el contador no baila al cambiar de número. */
+.cell b{font-variant-numeric:tabular-nums}
+
+
+
+.cell i{letter-spacing:.08em}
+h1{letter-spacing:6px;text-shadow:5px 9px 0 var(--navy)}
+.timer h2,.ubi h2,.utilities{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+.mini{font-family:var(--f-sub);font-weight:800;font-size:var(--fs-name);line-height:1.05;text-transform:uppercase;background:var(--red);color:var(--cream);border:3px solid var(--navy);box-shadow:4px 4px 0 var(--navy);padding:12px 22px;max-width:100%;cursor:pointer;transition:transform .12s,box-shadow .12s,background .2s,color .2s}
+.mini:hover{background:var(--navy);transform:translate(2px,2px);box-shadow:2px 2px 0 var(--navy)}
+.mini:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--navy)}
+.mini:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.mini.is-saved{background:var(--lime);color:var(--navy)}
+.mini.is-saved:hover{background:var(--navy);color:var(--cream)}
+.ubi .map-note{font-family:var(--f-sub);font-size:16px;font-weight:600;color:var(--navy);text-transform:none;line-height:1.4;margin-top:14px}
+/* Aparición suave al bajar. Sin JS los bloques se ven normales; movimiento reducido se respeta. */
+.js .reveal{opacity:0;transform:translateY(10px);transition:opacity 520ms var(--ease-out),transform 520ms var(--ease-out)}
+.js .reveal[data-visible]{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.strip span{animation:none}.mini,.btn{transition:none}.js .reveal{opacity:1;transform:none;transition:none}}
+
+
+/* Requisitos: boleto/manifiesto editorial, sin cajas internas. */
+.requirements{margin:clamp(32px,6vw,56px) auto 0;background:var(--navy);border:4px solid var(--black);box-shadow:6px 6px 0 var(--black);padding:28px 24px}
+.requirements h2{font-family:var(--f-display);font-weight:400;font-size:var(--fs-name);color:var(--yellow);text-align:center;text-transform:uppercase;line-height:1}
+.requirements ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:0}
+.requirements li{display:flex;align-items:baseline;gap:16px;padding:14px 0;text-align:left;background:transparent;border:0;border-bottom:2px dashed var(--blue);box-shadow:none;min-width:0}
+.requirements li:last-child{border-bottom:0}
+.requirements li b{flex:0 0 2.2ch;font-family:var(--f-display);font-weight:400;font-size:1.6rem;line-height:1;color:var(--lime);background:transparent;border:0;box-shadow:none}
+.requirements li:nth-child(odd) b{color:var(--red)}
+.requirements li:nth-child(even) b{color:var(--lime)}
+.requirements li span{font-family:var(--f-sub);font-weight:600;font-size:clamp(15px,2.4vw,19px);line-height:1.4;color:var(--cream);min-width:0;overflow-wrap:anywhere}
+
+
+/* Cuándo/dónde: boleto lima, títulos DTMF directos y jerarquía de La ubicación. */
+.ticket{margin:clamp(32px,6vw,56px) auto 0;background:var(--lime);border:4px solid var(--black);box-shadow:6px 6px 0 var(--black);padding:24px 20px}
+.ticket div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:0;background:transparent;border:0;box-shadow:none;min-width:0}
+.ticket div+div{border-top:2px dashed var(--navy);margin:16px 0;padding-top:16px}
+.ticket small{font-family:var(--f-display);font-weight:400;font-size:1.7rem;line-height:1;text-transform:uppercase;color:var(--navy);background:transparent;border:0;padding:0;text-shadow:none;-webkit-text-stroke:0;max-width:100%;overflow-wrap:anywhere}
+.ticket p{font-family:var(--f-sub);font-weight:800;font-size:1.05rem;line-height:1.3;color:var(--navy);text-transform:uppercase;text-align:center;margin:0;min-width:0;overflow-wrap:anywhere;text-shadow:none}
+
+
+/* Agendar y Confirmar asistencia mantienen el ancho del bloque; las acciones del mapa quedan compactas. */
+.utilities,.ubi .actions{width:100%}
+.utilities .mini{width:100%;max-width:none}
+.ubi .actions{justify-content:center}
+.ubi .actions .btn{width:auto;max-width:100%;font-size:clamp(18px,3vw,28px);padding:10px 16px;border-width:3px;box-shadow:4px 4px 0 var(--navy)}
+a.btn.reveal{display:block;width:100%;max-width:none}
+
+
+/* Evita que la celda de "segundos" ensanche la rejilla y provoque desborde horizontal. */
+.cells{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cell{min-width:0}
+/* DTMF tiene dígitos anchos: el tamaño se baja para que 02, 27, 44 y 50 no salgan del recuadro. */
+.cell b{font-size:clamp(24px,7.8vw,88px)}
+.cell i{font-size:clamp(11px,1.8vw,15px);overflow-wrap:anywhere}
+/* Transiciones compartidas; el tiempo restante elige el estado. */
+.timer .cell,
+.timer .cell b,
+.timer .cell i{transition:background-color .25s ease,color .25s ease,transform .15s ease}
+/* Estado normal: azul en DÍAS y MIN, lima en HORAS y SEG. */
+.timer .cell:nth-child(odd){background:var(--blue)}
+.timer .cell:nth-child(odd) b,
+.timer .cell:nth-child(odd) i{color:var(--cream);text-shadow:3px 3px 0 var(--navy)}
+.timer .cell:nth-child(even){background:var(--lime)}
+.timer .cell:nth-child(even) b,
+.timer .cell:nth-child(even) i{color:var(--navy)}
+.timer .cell:nth-child(even) b{text-shadow:2px 2px 0 var(--cream)}
+/* Últimas 24 h: lima parejo, números navy y rojo en alternancia. */
+.timer.timer--soon .cell{background:var(--lime)}
+.timer.timer--soon .cell i{color:var(--navy);text-shadow:none}
+.timer.timer--soon .cell b{color:var(--navy);text-shadow:2px 2px 0 var(--cream)}
+.timer.timer--soon .cell:nth-child(even) b{color:var(--red)}
+/* Última hora: navy parejo, números amarillo y crema en alternancia. */
+.timer.timer--urgent .cell{background:var(--navy)}
+.timer.timer--urgent .cell i{color:var(--cream);text-shadow:none}
+.timer.timer--urgent .cell b{color:var(--yellow);text-shadow:none}
+.timer.timer--urgent .cell:nth-child(even) b{color:var(--cream)}
+/* Tiempo cumplido: rojo parejo, etiquetas amarillas. */
+.timer.timer--live .cell{background:var(--red)}
+.timer.timer--live .cell b{color:var(--cream);text-shadow:3px 3px 0 var(--navy)}
+.timer.timer--live .cell i{color:var(--yellow);text-shadow:none}
+/* Solo SEG pulsa en cada tick; el color sigue siendo el del estado. */
+.timer .cell--tick{transform:scale(1.03)}
+@media(prefers-reduced-motion:reduce){
+  .timer .cell,.timer .cell b,.timer .cell i{transition:none}
+  .timer .cell--tick{transform:none}
+}
+
+
+/* Sombras navy un paso más visibles en los tres textos de la portada. */
+.script{text-shadow:4px 5px 0 var(--navy)}
+.h1-sub{text-shadow:3px 4px 0 var(--navy)}
+
+
+/* Confirmación de asistencia con nombre validado y tipografía DTMF. */
+.rsvp-backdrop{position:fixed;inset:0;background:rgba(16,45,59,.72);z-index:20}
+.rsvp-panel{position:fixed;z-index:21;left:50%;top:50%;transform:translate(-50%,-50%);width:min(calc(100% - 32px),360px);max-height:calc(100dvh - 32px);overflow:auto;background:var(--cream);border:4px solid var(--navy);box-shadow:8px 8px 0 var(--red);padding:32px 24px 24px;text-align:center}
+.rsvp-backdrop[hidden],.rsvp-panel[hidden],.rsvp-form[hidden],.rsvp-receipt[hidden]{display:none!important}
+.rsvp-panel h2{font-family:var(--f-display);font-weight:400;font-size:clamp(26px,5vw,38px);line-height:1;color:var(--navy);margin:16px 0 0}
+.rsvp-label{display:block;font-family:var(--f-sub);font-weight:800;font-size:15px;line-height:1.3;color:var(--navy);margin:16px 0 8px}
+.rsvp-input{box-sizing:border-box;width:100%;font-family:var(--f-display);font-size:clamp(22px,5vw,30px);line-height:1.2;text-transform:uppercase;text-align:center;color:var(--navy);background:var(--cream);border:3px solid var(--navy);box-shadow:4px 4px 0 var(--blue);padding:10px 12px;outline-offset:3px}
+.rsvp-input:focus{outline:3px solid var(--navy);box-shadow:4px 4px 0 var(--red)}
+.rsvp-input[aria-invalid="true"]{border-color:var(--red);box-shadow:4px 4px 0 var(--red)}
+.rsvp-error{font-family:var(--f-sub);font-weight:800;font-size:14px;line-height:1.35;color:var(--navy);background:var(--yellow);border:2px solid var(--navy);padding:8px 12px;margin:12px 0 0;text-align:center}
+.rsvp-check{width:64px;height:64px;margin:0 auto;display:grid;place-items:center;border:4px solid var(--navy);border-radius:50%;background:var(--yellow);color:var(--navy);font-family:var(--f-sub);font-weight:800;font-size:clamp(32px,6vw,40px);line-height:1;box-shadow:4px 4px 0 var(--red)}
+.rsvp-name{font-family:var(--f-display);font-size:var(--fs-name);line-height:1.1;color:var(--navy);text-transform:uppercase;margin:12px 0 0;overflow-wrap:anywhere}
+.rsvp-sub{font-family:var(--f-sub);font-weight:600;font-size:clamp(15px,2.6vw,18px);line-height:1.4;color:var(--navy);margin:8px 0 0}
+.rsvp-panel .btn{width:100%;margin:24px 0 0;font-size:clamp(18px,3vw,24px);padding:10px 14px;border-width:3px;box-shadow:4px 4px 0 var(--navy);cursor:pointer}
+.rsvp-close{position:absolute;top:6px;right:10px;border:0;background:none;color:var(--navy);font-family:var(--f-sub);font-size:30px;line-height:1;cursor:pointer;padding:4px 8px}
+body.rsvp-open{overflow:hidden}
+a.btn.reveal.is-confirmed{background:var(--lime);color:var(--navy)}
+
+
+/* Entrada: pantalla negra con revelado a saltos, como una máquina vieja. */
+:root{--black:#000000}
+html.intro-open,body.intro-open{overflow:hidden;overscroll-behavior:none}
+.intro{position:fixed;inset:0;z-index:100;background:var(--black);color:var(--cream);display:grid;place-items:center;padding:24px;text-align:center;touch-action:none;overscroll-behavior:contain}
+.intro::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(254,245,219,.045) 0 1px,transparent 1px 5px)}
+.intro-inner{position:relative;z-index:1;display:grid;justify-items:center;gap:18px}
+.intro-script{font-family:var(--f-sub);font-size:clamp(22px,5.4vw,38px);font-weight:700;line-height:1.1}
+.intro h2{font-family:var(--f-display);font-weight:400;font-size:clamp(38px,10vw,92px);line-height:.9;letter-spacing:5px;text-shadow:4px 6px 0 var(--navy);margin:0;max-width:100%;overflow-wrap:anywhere}
+.intro-enter{min-height:46px;padding:10px 22px;font-family:var(--f-sub);font-weight:800;font-size:clamp(15px,3.4vw,20px);letter-spacing:.02em;text-transform:uppercase;color:var(--navy);background:var(--yellow);border:3px solid var(--cream);box-shadow:5px 5px 0 var(--blue);cursor:pointer;touch-action:manipulation}
+.intro-enter:hover{background:var(--cream);box-shadow:4px 4px 0 var(--blue)}
+.intro-enter:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--blue)}
+.intro-enter:focus-visible{outline:3px solid var(--yellow);outline-offset:5px}
+.intro.is-leaving{animation:intro-wipe 9s steps(1,end) 1.4s forwards}
+.intro.is-leaving .intro-inner{animation:intro-stutter 9s steps(1,end) 1.4s forwards}
+@keyframes intro-stutter{
+  0%,11%{transform:translate(0,0);opacity:1}
+  12%{transform:translate(-4px,2px);opacity:.55}
+  13%,20%{transform:translate(3px,-1px);opacity:1}
+  21%{transform:translate(-2px,0);opacity:.3}
+  22%,43%{transform:translate(0,0);opacity:1}
+  44%{transform:translate(3px,1px);opacity:.6}
+  45%,67%{transform:translate(0,0);opacity:1}
+  68%{transform:translate(-3px,-2px);opacity:.4}
+  69%,78%{transform:translate(0,0);opacity:1}
+  79%{transform:translate(2px,1px);opacity:.5}
+  80%,100%{transform:translate(0,0);opacity:1}
+}
+@keyframes intro-wipe{
+  0%,11%{clip-path:inset(0 0 0 0)}
+  12%,20%{clip-path:inset(42% 0 0 0)}
+  21%{clip-path:inset(39% 0 0 0)}
+  22%,31%{clip-path:inset(55% 0 0 0)}
+  32%{clip-path:inset(52% 0 0 0)}
+  33%,43%{clip-path:inset(66% 0 0 0)}
+  44%{clip-path:inset(63% 0 0 0)}
+  45%,55%{clip-path:inset(74% 0 0 0)}
+  56%{clip-path:inset(71% 0 0 0)}
+  57%,67%{clip-path:inset(82% 0 0 0)}
+  68%{clip-path:inset(79% 0 0 0)}
+  69%,78%{clip-path:inset(89% 0 0 0)}
+  79%{clip-path:inset(86% 0 0 0)}
+  80%,88%{clip-path:inset(95% 0 0 0)}
+  89%{clip-path:inset(93% 0 0 0)}
+  90%,96%{clip-path:inset(99% 0 0 0)}
+  97%,100%{clip-path:inset(100% 0 0 0)}
+}
+@media(prefers-reduced-motion:reduce){.intro.is-leaving,.intro.is-leaving .intro-inner{animation:none;clip-path:inset(100% 0 0 0)}}
+
+
+/* Playlist: solo el iframe que entrega Spotify, sin marco ni titulo propios. */
+.spotify{margin:clamp(32px,6vw,56px) auto 0;text-align:center}
+.spotify iframe{display:block;height:352px;border:0;margin-inline:auto;max-width:100%}
+
+
+/* Botón de música. Queda por debajo del modal de confirmación. */
+.sound{position:fixed;z-index:15;right:max(12px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 54px);width:58px;height:58px;display:grid;place-items:center;padding:0;background:var(--yellow);color:var(--navy);border:3px solid var(--navy);border-radius:50%;box-shadow:4px 4px 0 var(--navy);cursor:pointer;touch-action:manipulation;transition:transform .12s,box-shadow .12s,background .12s,color .12s}
+.sound svg{width:30px;height:30px}
+.sound .ic-off{display:none}
+.sound.is-off{background:var(--red);color:var(--cream)}
+.sound.is-off .ic-on{display:none}
+.sound.is-off .ic-off{display:block}
+.sound:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--navy)}
+.sound:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--navy)}
+.sound:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.sound[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.sound{transition:none}}
+
+
+/* Palmeras con separación intermedia; el recorte horizontal evita la barra de desplazamiento. */
+html,body{overflow-x:clip;max-width:100%}
+.palm-l{left:-28%;top:1%;width:68%;transform:rotate(-7deg)}
+.palm-r{right:-28%;top:1%;width:68%;transform:scaleX(-1) rotate(-7deg)}
+@media(max-width:900px){.palm-l{left:-15%;top:2%;width:63%;transform:rotate(-4deg)}.palm-r{right:-15%;top:2%;width:63%;transform:scaleX(-1) rotate(-4deg)}}
+
+/* ===== v5: honeypot y vista previa del PNG ===== */
+.rsvp-hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;opacity:0;pointer-events:none}
+.rsvp-id{font-weight:800;letter-spacing:.04em}
+.rsvp-preview{display:block;width:100%;height:auto;margin:14px 0 0;border:3px solid var(--navy);box-shadow:4px 4px 0 var(--navy);background:var(--lime)}
+.rsvp-preview[hidden],.rsvp-panel .btn[hidden],.rsvp-error[hidden]{display:none}
+.rsvp-panel .btn:disabled{opacity:.65;cursor:progress}
+.rsvp-input[readonly]{opacity:.7}
+.rsvp-panel .btn:focus-visible,.rsvp-input:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+
+/* ===== v6: selector de mapas ===== */
+.map-opts{display:grid;gap:12px;margin-top:6px}
+.map-opts .btn{display:block;margin:0;text-align:center;text-decoration:none;cursor:pointer;min-height:48px}
+.map-opts .btn.alt{background:var(--blue)}
+.map-opts .btn:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.map-note-opt{display:block;margin:-6px 0 4px;font-family:var(--f-sub);font-weight:600;font-size:13px;line-height:1.3;color:var(--navy)}
+.rsvp-panel .rsvp-close{min-width:44px;min-height:44px;display:grid;place-items:center}
+.rsvp-panel .rsvp-close:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+
+
+/* Tres mosaicos equilibrados: escritorio, tableta y celular. */
+@media(max-width:900px){body{background-image:url('../img/fondo-tableta.png'),radial-gradient(rgba(16,45,59,.14) 1px,transparent 1.5px),radial-gradient(rgba(254,245,219,.12) 1px,transparent 1.5px);background-size:820px 1500px,7px 7px,11px 11px;background-position:0 0,0 0,3px 4px;background-repeat:repeat,repeat,repeat}}
+@media(max-width:600px){body{background-image:url('../img/fondo-celular.png'),radial-gradient(rgba(16,45,59,.14) 1px,transparent 1.5px),radial-gradient(rgba(254,245,219,.12) 1px,transparent 1.5px);background-size:390px 1500px,7px 7px,11px 11px;background-position:0 0,0 0,3px 4px;background-repeat:repeat,repeat,repeat}}

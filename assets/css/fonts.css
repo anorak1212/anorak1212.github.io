@@ -1,0 +1,6 @@
+/* Fuentes locales. DTMF: uso personal. Google Fonts: SIL OFL 1.1. */
+@font-face{font-family:'DTMF';src:url('../fonts/DtMF-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Anton';src:url('../fonts/anton-latin.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Caveat';src:url('../fonts/caveat-latin.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Inter';src:url('../fonts/inter-latin.woff2') format('woff2');font-weight:400 600;font-display:swap}
+@font-face{font-family:'Montserrat';src:url('../fonts/montserrat-latin.woff2') format('woff2');font-weight:800;font-display:swap}

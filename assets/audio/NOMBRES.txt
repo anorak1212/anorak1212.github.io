@@ -1,0 +1,24 @@
+Correspondencia de archivos en esta carpeta
+
+musica-01.mp3 = Nombre original no documentado
+musica-02.mp3 = Nombre original no documentado
+musica-03.mp3 = Nombre original no documentado
+musica-04.mp3 = Nombre original no documentado
+musica-05.mp3 = DTMF - Bad Bunny
+musica-06.mp3 = Nombre original no documentado
+musica-07.mp3 = Nombre original no documentado
+musica-08.mp3 = Pa' Que Retozen - Tego Calderón
+musica-09.mp3 = VeLDÁ - Bad Bunny
+musica-10.mp3 = Playero Street Mix 2 Radio Version - Alberto Stylee, Blanco, Don Chezina, Daddy Yankee, Mexicano... - BM Records
+musica-11.mp3 = Plan  B  - No Quiero Grilletes (VIDEO OFICIAL) - KEVIN CHENCHO
+musica-12.mp3 = Agárrala (Remix) - Trebol Clan
+musica-13.mp3 = Feliz Cumpleaños Ferxxo - Feid
+musica-14.mp3 = China - Anuel AA
+musica-15.mp3 = Amarillo - J Balvin
+musica-16.mp3 = Dile - Don Omar
+musica-17.mp3 = Quiero Bailar - Ivy Queen
+musica-18.mp3 = Ven Bailalo - Reggaeton Mix - Angel Y Khriz
+musica-19.mp3 = LOKERA - Rauw Alejandro
+
+Los archivos se sirven con nombres cortos para evitar problemas con acentos, espacios y caracteres especiales en las URL.
+La probabilidad de musica-05 se ajusta en assets/js/config.js dentro de INV.MUSIC.weights.

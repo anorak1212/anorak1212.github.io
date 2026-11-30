@@ -1,0 +1,5 @@
+Coloca aquí 19 archivos MP3, de musica-01.mp3 a musica-19.mp3. NOMBRES.txt relaciona cada archivo con su título original.
+
+La página elige una al azar al abrirse y otra distinta cuando termina. Nunca repite la inmediatamente anterior. Si algún archivo falta, se omite; si faltan todos, el botón de música no aparece.
+
+musica-05.mp3 (DTMF) tiene peso 1.384 frente a 1 del resto: alrededor del 7% de las reproducciones a largo plazo. El peso se ajusta en assets/js/config.js, dentro de INV.MUSIC.weights. Los nombres de archivo se cambian en INV.MUSIC.tracks.

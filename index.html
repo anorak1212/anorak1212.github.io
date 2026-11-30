@@ -1,0 +1,122 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; worker-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com https://maps.google.com https://open.spotify.com; media-src 'self'">
+<title>El último baile · Mateo JP</title>
+<link rel="icon" href="assets/img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/img/favicon-512.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script src="assets/js/boot.js"></script>
+<script defer src="assets/js/config.js"></script>
+<script defer src="assets/js/name-filter.js"></script>
+<script defer src="assets/js/ics.js"></script>
+<script defer src="assets/js/map.js"></script>
+<script defer src="assets/js/map-open.js"></script>
+<script defer src="assets/js/calendar.js"></script>
+<script defer src="assets/js/rsvp.js"></script>
+<script defer src="assets/js/marquee.js"></script>
+<script defer src="assets/js/countdown.js"></script>
+<script defer src="assets/js/reveal.js"></script>
+<script defer src="assets/js/music.js"></script>
+<script defer src="assets/js/spotify-audio.js"></script>
+<script defer src="assets/js/intro.js"></script>
+</head><body>
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+ <div class="intro-inner">
+  <span class="intro-script">estás invitado a</span>
+  <h2 id="introTitle">eL úlTimO BailE</h2>
+  <button class="intro-enter" id="enter" type="button">Toca para entrar</button>
+ </div>
+</div>
+<button class="sound" id="sound" type="button" aria-pressed="false" aria-label="Activar música" hidden>
+ <svg class="ic-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+ <svg class="ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+</button>
+<div class="strip" aria-hidden="true"><span id="m1"></span></div>
+<div class="wrap">
+ <span class="script">estás invitado a</span>
+ <h1>eL<br>úlTimO<br>BailE<span class="h1-sub">mi cumpleaños</span></h1>
+ <div class="stage">
+  <div class="burst"></div>
+  <div class="palm palm-l" aria-hidden="true"></div>
+  <div class="palm palm-r" aria-hidden="true"></div>
+  <img class="main-photo" alt="Retrato del festejado con las manos juntas" src="assets/img/invitacion-principal.png">
+  <div class="sticker s1">No.22</div>
+ </div>
+ <div class="name" id="name">Mateo JP</div>
+ <div class="palette" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+ <section class="timer reveal">
+  <h2>Cuenta regresiva</h2>
+  <div class="cells" id="cells">
+   <div class="cell"><b id="d">00</b><i>días</i></div><div class="cell"><b id="h">00</b><i>horas</i></div>
+   <div class="cell"><b id="m">00</b><i>min</i></div><div class="cell"><b id="s">00</b><i>seg</i></div>
+  </div>
+ </section>
+ <section class="requirements reveal">
+  <h2>Requisitos</h2>
+  <ul>
+   <li><b>01</b><span>Confirmar asistencia antes del día 5 de diciembre.</span></li>
+   <li><b>02</b><span>TTP (yo les doy de comer, ustedes traigan de tomar).</span></li>
+   <li><b>03</b><span>Dress code navideño o como gusten, pero tapaditos.</span></li>
+   <li><b>04</b><span>Regalo opcional (si traes de tomar ya cumpliste jajaj).</span></li>
+   <li><b>05</b><span>Cero malacopas, la paz y la convivencia son prioridad.</span></li>
+   <li><b>06</b><span>Evento privado, favor de no pasar la invitación a medio mundo jaja.</span></li>
+  </ul>
+ </section>
+ <section class="ticket reveal">
+  <div><small>cuándo</small><p id="when"></p></div>
+  <div><small>dónde</small><p id="where"></p></div>
+ </section>
+ <div class="utilities reveal">
+  <button class="mini" type="button" id="addCal" data-event-id="el-ultimo-baile"><span class="cal-label">Agendar</span></button>
+ </div>
+ <section class="ubi reveal">
+  <h2>La ubicación</h2>
+  <p id="whereMap"></p>
+  <div class="map-frame">
+   <iframe title="Mapa de la ubicación" src="https://www.google.com/maps?q=19.296727,-99.722764&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer"></iframe>
+  </div>
+  <div class="actions">
+   <a class="btn" id="map" href="https://maps.app.goo.gl/rA597KjCz6wSVU4H6" target="_blank" rel="noopener noreferrer">Abrir en el mapa</a>
+   <button class="btn" type="button" id="downloadMap">Descargar ubicación</button>
+  </div>
+  <p class="map-note">Si el mapa no carga, usa “Abrir en el mapa”.</p>
+ </section>
+ <a class="btn reveal" id="rsvp" href="#">Confirmar asistencia</a> <div class="rsvp-backdrop" id="rsvpBackdrop" hidden></div>
+ <div class="rsvp-panel" id="rsvpPanel" role="dialog" aria-modal="true" aria-labelledby="rsvpTitle" hidden>
+  <button class="rsvp-close" type="button" id="rsvpClose" aria-label="Cerrar confirmación">×</button>
+  <div class="rsvp-form" id="rsvpForm">
+   <h2 id="rsvpTitle">Nombre y apellido</h2>
+   <label class="rsvp-label" for="rsvpName">Nombre</label>
+   <input class="rsvp-input" id="rsvpName" name="guestName" type="text" maxlength="40" autocomplete="given-name" autocapitalize="characters" spellcheck="false" aria-describedby="rsvpError" required>
+   <label class="rsvp-label" for="rsvpSurname">Apellido</label>
+   <input class="rsvp-input" id="rsvpSurname" name="guestSurname" type="text" maxlength="40" autocomplete="family-name" autocapitalize="characters" spellcheck="false" aria-describedby="rsvpError" required>
+   <input class="rsvp-hp" id="rsvpWebsite" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <p class="rsvp-error" id="rsvpError" role="alert" hidden></p>
+   <button class="btn" type="button" id="rsvpSubmit">Confirmar asistencia</button>
+  </div>
+  <div class="rsvp-receipt" id="rsvpReceipt" hidden>
+   <div class="rsvp-check" aria-hidden="true">✓</div>
+   <h2 id="rsvpReceiptTitle">Asistencia confirmada</h2>
+   <p class="rsvp-name" id="rsvpNameDisplay"></p>
+   <p class="rsvp-sub" id="rsvpSub"></p>
+   <p class="rsvp-sub rsvp-id" id="rsvpId"></p>
+   <img class="rsvp-preview" id="rsvpPreview" alt="" width="1200" height="675" hidden>
+   <p class="rsvp-error" id="rsvpImgNote" hidden></p>
+   <button class="btn" type="button" id="rsvpDownload" hidden>Descargar invitación</button>
+   <button class="btn" type="button" id="rsvpDoneClose">Cerrar</button>
+  </div>
+ </div>
+ <section class="spotify reveal" aria-label="Playlist de Spotify">
+    <iframe data-testid="embed-iframe" style="border-radius:12px" title="Playlist de Spotify para El último baile" src="https://open.spotify.com/embed/playlist/0wlaTHH6Dz0vJnUR90Qpqt?utm_source=generator&amp;si=bab03084961e4a7b" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+  </section>
+
+</div>
+<div class="strip y" aria-hidden="true"><span id="m2"></span></div>
+</body></html>

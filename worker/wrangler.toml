@@ -1,0 +1,14 @@
+name = "invitacion-rsvp"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+# Origen EXACTO donde vive la invitación, sin barra final. Ej.: "https://tusitio.com"
+ALLOWED_ORIGIN = ""
+TIMEZONE = "America/Mexico_City"
+
+# Opcional pero recomendado (deduplicar y limitar por IP de forma fiable):
+#   npx wrangler kv namespace create RSVP_KV   -> copia el id aquí
+# [[kv_namespaces]]
+# binding = "RSVP_KV"
+# id = "PEGA_AQUI_EL_ID"
