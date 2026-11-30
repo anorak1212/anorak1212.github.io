@@ -21,7 +21,7 @@ t("mismo clientId -> 200, mismo ID, sin segundo mensaje", r.status === 200 && j.
 
 r = await post({ name: "Concha", surname: "Cazorla", clientId: uuid() }, { ip: "2.2.2.2" });
 t("nombre legítimo (Concha Cazorla) pasa", r.status === 201);
-for (const n of ["puto", "hijodeputa", "p.u.t.o", "<b>Ana</b>", "", "x"]) { r = await post({ name: n, surname: "Prueba", clientId: uuid() }, { ip: "3.3.3." + n.length }); j = await r.json(); t("inválido «" + n + "» -> 400 con mensaje", r.status === 400 && !j.ok && j.error.length > 10, JSON.stringify(j)); }
+for (const n of ["puto", "hijodeputa", "p.u.t.o", "<b>Ana</b>", "", "x"]) { r = await post({ name: n, surname: "Prueba", clientId: uuid() }, { ip: "3.3.3." + n.length }); j = await r.json(); t("inválido «" + n + "» -> 400 con mensaje y CORS", r.status === 400 && !j.ok && j.error.length > 10 && r.headers.get("Access-Control-Allow-Origin") === ORIGIN, JSON.stringify(j)); }
 r = await post({ name: "Ana", surname: "puto", clientId: uuid() }, { ip: "4.4.4.4" }); j = await r.json(); t("apellido inválido -> 400 con mensaje de apellido", r.status === 400 && /apellido/.test(j.error), JSON.stringify(j));
 r = await post({ name: "Ana", surname: "Pérez", clientId: "corto" }, { ip: "4.4.4.41" }); t("clientId inválido -> 400", r.status === 400);
 r = await post(null, { raw: "{no json", ip: "4.4.4.5" }); t("JSON roto -> 400", r.status === 400);

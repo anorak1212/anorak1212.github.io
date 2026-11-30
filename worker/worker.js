@@ -2,7 +2,7 @@
 // Worker de Cloudflare: recibe la confirmación, la valida y la envía a Telegram.
 // Secretos (solo aquí, nunca en la página): TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID.
 // Variables: ALLOWED_ORIGIN (origen exacto de la invitación), TIMEZONE (opcional).
-// Opcional: binding KV "RSVP_KV" para deduplicar y limitar por IP de forma fiable.
+// Opcional: binding KV "RSVP_KV" para deduplicar y limitar por IP como best-effort (sin operaciones atómicas).
 import filter from "../assets/js/name-filter.js";
 
 const MAX_BODY = 2048;
@@ -10,7 +10,7 @@ const RATE_MAX = 6;          // intentos por IP
 const RATE_WINDOW = 600;     // segundos (10 min)
 const mem = { seen: new Map(), hits: new Map() }; // respaldo si no hay KV (best-effort)
 
-const E400 = (m) => json(400, { ok: false, error: m });
+const E400 = (m, C) => json(400, { ok: false, error: m }, C);
 
 function cors(origin, env) {
   return {
@@ -81,15 +81,15 @@ export default {
       if (await limited(env, ip)) return json(429, { ok: false, error: "Demasiados intentos. Intenta de nuevo en unos minutos." }, C);
 
       const raw = await request.text();
-      if (raw.length > MAX_BODY) return E400("La solicitud es demasiado grande.");
-      let b; try { b = JSON.parse(raw); } catch (e) { return E400("La solicitud no es válida."); }
-      if (!b || typeof b !== "object" || typeof b.name !== "string" || typeof b.surname !== "string" || typeof b.clientId !== "string") return E400("Faltan datos. Escribe tu nombre y apellido e inténtalo otra vez.");
-      if (!/^[A-Za-z0-9-]{16,64}$/.test(b.clientId)) return E400("La solicitud no es válida. Recarga la página e inténtalo otra vez.");
+      if (raw.length > MAX_BODY) return E400("La solicitud es demasiado grande.", C);
+      let b; try { b = JSON.parse(raw); } catch (e) { return E400("La solicitud no es válida.", C); }
+      if (!b || typeof b !== "object" || typeof b.name !== "string" || typeof b.surname !== "string" || typeof b.clientId !== "string") return E400("Faltan datos. Escribe tu nombre y apellido e inténtalo otra vez.", C);
+      if (!/^[A-Za-z0-9-]{16,64}$/.test(b.clientId)) return E400("La solicitud no es válida. Recarga la página e inténtalo otra vez.", C);
 
       const problem = filter.validate(b.name);
-      if (problem) return E400(problem);
+      if (problem) return E400(problem, C);
       const surnameProblem = filter.validate(b.surname, "apellido");
-      if (surnameProblem) return E400(surnameProblem);
+      if (surnameProblem) return E400(surnameProblem, C);
       const name = filter.display(b.name);
       const surname = filter.display(b.surname);
       const whenText = typeof b.whenText === "string" ? b.whenText.replace(/[\u0000-\u001f]/g, " ").trim().slice(0, 80) : "";

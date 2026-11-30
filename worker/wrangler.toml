@@ -7,8 +7,6 @@ compatibility_date = "2026-01-01"
 ALLOWED_ORIGIN = "https://anorak1212.github.io"
 TIMEZONE = "America/Mexico_City"
 
-# Opcional pero recomendado (deduplicar y limitar por IP de forma fiable):
-#   npx wrangler kv namespace create RSVP_KV   -> copia el id aquí
-# [[kv_namespaces]]
-# binding = "RSVP_KV"
-# id = "PEGA_AQUI_EL_ID"
+[[kv_namespaces]]
+binding = "RSVP_KV"
+id = "2b372d180365471a91ec3f4253c329f7"

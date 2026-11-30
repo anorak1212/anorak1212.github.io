@@ -10,7 +10,7 @@ INV.CONFIG = {
   description: "Mi cumpleaños. Nos vemos en la fiesta.",
   whenText: "11 de diciembre · 3:00 PM",
   where: "Aquí nos vemos",
-  rsvpEndpoint: "",
+  rsvpEndpoint: "https://invitacion-rsvp.mateitojimezper-z212.workers.dev",
   mapsUrl: "https://maps.app.goo.gl/rA597KjCz6wSVU4H6",
   lat: 19.296727,
   lng: -99.722764

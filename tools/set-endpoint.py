@@ -23,4 +23,25 @@ if not m: sys.exit("No encontré connect-src en la CSP")
 keep = [x for x in m.group(1).split() if not (x.startswith("http") and ".workers.dev" in x) and x != origin and x != old_origin]
 h2 = h.replace(m.group(0), "connect-src " + " ".join(keep + [origin]))
 idx.write_text(h2, encoding="utf-8", newline="")
-print("Listo. rsvpEndpoint =", url, "| connect-src +", origin)
+manifest = root / "MANIFEST.sha256"
+if manifest.exists():
+    from hashlib import sha256
+    from datetime import datetime
+    files = sorted(
+        (
+            p for p in root.rglob("*")
+            if p.is_file() and p != manifest and ".wrangler" not in p.relative_to(root).parts
+        ),
+        key=lambda p: p.relative_to(root).as_posix(),
+    )
+    lines = [
+        "# Paquete invitacion",
+        "# Generado: " + datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "# Origen: invitacion.html",
+        "",
+    ]
+    for path in files:
+        rel = path.relative_to(root).as_posix()
+        lines.append(f"{sha256(path.read_bytes()).hexdigest()}  {rel}")
+    manifest.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="")
+print("Listo. rsvpEndpoint =", url, "| connect-src +", origin, "| manifest actualizado")
