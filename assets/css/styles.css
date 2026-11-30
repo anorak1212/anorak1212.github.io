@@ -84,7 +84,7 @@ h1{letter-spacing:6px;text-shadow:5px 9px 0 var(--navy)}
 .requirements li{display:flex;align-items:baseline;gap:16px;padding:14px 0;text-align:left;background:transparent;border:0;border-bottom:2px dashed var(--blue);box-shadow:none;min-width:0}
 .requirements li:last-child{border-bottom:0}
 .requirements li b{flex:0 0 2.2ch;font-family:var(--f-display);font-weight:400;font-size:1.6rem;line-height:1;color:var(--lime);background:transparent;border:0;box-shadow:none}
-.requirements li:nth-child(odd) b{color:var(--red)}
+.requirements li:nth-child(odd) b{color:var(--yellow)}
 .requirements li:nth-child(even) b{color:var(--lime)}
 .requirements li span{font-family:var(--f-sub);font-weight:600;font-size:clamp(15px,2.4vw,19px);line-height:1.4;color:var(--cream);min-width:0;overflow-wrap:anywhere}
 
@@ -136,7 +136,7 @@ a.btn.reveal{display:block;width:100%;max-width:none}
 /* Tiempo cumplido: rojo parejo, etiquetas amarillas. */
 .timer.timer--live .cell{background:var(--red)}
 .timer.timer--live .cell b{color:var(--cream);text-shadow:3px 3px 0 var(--navy)}
-.timer.timer--live .cell i{color:var(--yellow);text-shadow:none}
+.timer.timer--live .cell i{color:var(--cream);text-shadow:none}
 /* Solo SEG pulsa en cada tick; el color sigue siendo el del estado. */
 .timer .cell--tick{transform:scale(1.03)}
 @media(prefers-reduced-motion:reduce){

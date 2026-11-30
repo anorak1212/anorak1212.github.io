@@ -1,9 +1,9 @@
 # Paquete invitacion
-# Generado: 2026-11-29 23:46:49
+# Generado: 2026-11-29 23:49:41
 # Origen: invitacion.html
 
 6bdb29176ea45763f335d5c7b60ec883feb814355584a02fa865a070038432b7  .gitignore
-f98813ea75fab3b5d3710710432e7db47a6ab41ad4da591e41685fcf2e9bad5a  README.md
+11c71aa0a9265687393068b9ee4583328952aef3bda6fad048ce34d7ffcf6a6d  README.md
 e9d4b1ee1440bb09a859d1528aecbc17b4d24b859bbb1f236f9ecf4910159f90  assets/audio/LEEME.txt
 b557c4269d7302b16be48f1c516498418a326a915baaa831a1aba91678a89fa1  assets/audio/NOMBRES.txt
 6337d86fd5026838ef9dd6cc02c10a3fae2069bdba1f0e001bb06617d3cdec9f  assets/audio/musica-01.mp3
@@ -26,8 +26,8 @@ ff7cb1be774a2092268d51f67946b85b98157f271308742b02791a4cb7bf6e37  assets/audio/m
 8b120130bcf00f8a004ccaa8cd5ea0d1e3328efeea51cc2d44fd54de0b02d290  assets/audio/musica-18.mp3
 2ef84b5c859ed061f6839614992a0c53a464ae099fee0c0f0543358e94dae0db  assets/audio/musica-19.mp3
 77f809c39fb6331ca0adf816a479236aa8dc2f856b50cb3264c12572bd1b08e0  assets/css/fonts.css
-8645885821aea52c8dd4f78689f772d38b1b8aa3e7bd57f5c90813bd293b9021  assets/css/styles.css
-1caac52844cc6bae6c4bc6710ff5d38cf02c15353d101f9dd3a0e8c6812593cb  assets/docs/el-ultimo-baile.ics
+21c15a38679988598c61ed4d6340015a8fbee0c0f088790fe5f3ea926a5086a2  assets/css/styles.css
+ced3778bd2f1db27c0a6ff68c76ec6354e0280de31d4baf055de7a1e19d1901d  assets/docs/el-ultimo-baile.ics
 daa852f41b9fad77d6d6f2944f2e94dd4dcd3e2a9fd8467dabe774af3f830add  assets/docs/ubicacion.kml
 f8a28880cf0afce4531d02af2da2b3120e9743720f9f3808e0d0b4448315b106  assets/fonts/DtMF-Regular.ttf
 8c70bd79af2d74b4fce0eef47beda62ad3019b70e9117b1ca9a9e6ae6afd8ff7  assets/fonts/LICENSE-DTMF.txt
@@ -48,7 +48,7 @@ b96467803952e253386b6cc7bfe73c337a9d112cc6bcea50cc151ae9684992d5  assets/img/fav
 f0c1bec2564fcc8c086bc0c69c38c62f5cc99140e966f7ebbdd6ad5cde1e349b  assets/img/fondo-celular.png
 ce21e6b12795dedd1c503f6f85e514c04242632aeebd70ab6039ba3ded4822ce  assets/img/fondo-escritorio.png
 e51a8ab76050a05df93364914af9eecefa1aa485aa5bfbc9981c8ce99179f99f  assets/img/fondo-tableta.png
-f97747604b520cf8e88dc45fced7f0d8d47ef6bb3a3216adf8db3524c316205d  assets/img/invitacion-principal.png
+8cff6a7482cd9bf0c03a7f475a032fac4af6bcd446b0cace8af8895166c1d0b1  assets/img/invitacion-principal.png
 28761c6cbb142732b1745cc89d6fcc2c2c8c13c72828c997fa5539eec4e9c16b  assets/img/palmera-recortada.png
 c5fd559bfc47671207b37cd4ac79d53b86196fe8dbd9376d410ea82c45f2918a  assets/img/patron-andy-2.png
 ef0514289b2c7c73bdbb5e9e28370b47e4db15fca1d6f53355f388bf8998ca57  assets/img/patron-andy-3.png

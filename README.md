@@ -77,7 +77,7 @@ La invitación es estática; el único servicio propio es el Worker de `worker/`
 
 - DTMF: uso personal; licencia en `assets/fonts/LICENSE-DTMF.txt`.
 - Anton, Caveat, Inter y Montserrat: SIL OFL 1.1; licencias en `assets/fonts/licenses/`.
-- `assets/img/invitacion-principal.png`: retrato activo generado desde `mateo_jp.png`, redimensionado a 500x500 sin recorte y con transparencia conservada.
+- `assets/img/invitacion-principal.png`: retrato activo generado desde `mateo_jp.png`, redimensionado a 1024x1024 sin recorte y con transparencia conservada.
 - `assets/img/source/mateo_jp.png`: foto original de 1254x1254.
 - `assets/img/source/mateo_jp.jpeg`: fuente descartada del intento anterior; no se usa.
 - `assets/img/palmera-recortada.png`: PNG transparente activo.
