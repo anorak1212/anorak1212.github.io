@@ -69,33 +69,74 @@
       if (!document.fonts.check("48px DTMF")) throw new Error("DTMF no disponible");
     }).catch(function (e) { ok = false; console.warn("Invitación: DTMF no cargó; se usa Anton/Impact.", e); }).then(function () { return ok; });
   }
-  function drawCard(name, id, dtmf) {
-    var W = 1200, H = 675, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
-    var ctx = cv.getContext("2d"), lime = cssVar("--lime"), black = cssVar("--black"), navy = cssVar("--navy");
-    var D = dtmf ? "DTMF, Anton, Impact, sans-serif" : "Anton, Impact, sans-serif", M = "Montserrat, Arial, sans-serif";
-    var x = 40, y = 40, w = 1110, h = 585;
-    ctx.fillStyle = lime; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = black; ctx.fillRect(x + 6, y + 6, w, h);            // sombra 6 px
-    ctx.fillStyle = lime; ctx.fillRect(x, y, w, h);
-    ctx.lineWidth = 4; ctx.strokeStyle = black; ctx.strokeRect(x + 2, y + 2, w - 4, h - 4); // borde 4 px
-    ctx.textAlign = "center"; ctx.textBaseline = "alphabetic"; ctx.fillStyle = navy;
-    ctx.font = "800 54px " + M; ctx.fillText("ASISTENCIA CONFIRMADA", W / 2 - 3, 140);
-    ["--blue", "--cream", "--yellow", "--red", "--navy"].forEach(function (v, i) {
-      ctx.fillStyle = cssVar(v); ctx.fillRect(W / 2 - 150 + i * 60, 170, 54, 14);
-      ctx.lineWidth = 2; ctx.strokeStyle = black; ctx.strokeRect(W / 2 - 150 + i * 60, 170, 54, 14);
+  var cardAssets = null;
+  function loadImage(src) {
+    return new Promise(function (ok) {
+      var im = new Image();
+      im.onload = function () { ok(im); };
+      im.onerror = function () { ok(null); };
+      im.src = src;
     });
-    var label = name, size = 150; ctx.font = size + "px " + D;
-    var tw = ctx.measureText(label).width; if (tw > 960) { size = Math.max(36, Math.floor(size * 960 / tw)); ctx.font = size + "px " + D; }
-    ctx.fillStyle = cssVar("--cream"); ctx.fillText(label, W / 2 + 5, 370 + 5);
-    ctx.fillStyle = navy; ctx.fillText(label, W / 2, 370);
-    ctx.fillStyle = navy; ctx.font = "800 40px " + M; ctx.fillText(String(C.title || "").toUpperCase(), W / 2, 462);
-    ctx.font = "700 34px " + M; ctx.fillText(String(C.whenText || "").toUpperCase(), W / 2, 516);
-    ctx.font = "600 26px " + M; ctx.fillText("ID DE REGISTRO · " + id, W / 2, 580);
+  }
+  function loadCardAssets() {
+    if (!cardAssets) {
+      cardAssets = Promise.all([
+        loadImage("assets/img/fondo-escritorio.png"),
+        loadImage("assets/img/palmera-recortada.png")
+      ]);
+    }
+    return cardAssets;
+  }
+  function drawCover(ctx, im, W, H, alpha) {
+    if (!im) return;
+    var s = Math.max(W / im.width, H / im.height), w = im.width * s, h = im.height * s;
+    ctx.save(); ctx.globalAlpha = alpha; ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h); ctx.restore();
+  }
+  function drawPalm(ctx, im, mirror, W) {
+    if (!im) return;
+    ctx.save();
+    if (mirror) { ctx.translate(W, 0); ctx.scale(-1, 1); }
+    ctx.drawImage(im, -170, 105, 430, 539);
+    ctx.restore();
+  }
+  function drawCard(name, id, dtmf, assets) {
+    var W = 1200, H = 675, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    var ctx = cv.getContext("2d"), blue = cssVar("--blue"), black = cssVar("--black"), navy = cssVar("--navy"), yellow = cssVar("--yellow"), cream = cssVar("--cream");
+    var D = dtmf ? "DTMF, Anton, Impact, sans-serif" : "Anton, Impact, sans-serif", M = "Montserrat, Arial, sans-serif";
+    ctx.fillStyle = blue; ctx.fillRect(0, 0, W, H);
+    drawCover(ctx, assets[0], W, H, 0.92);
+    drawPalm(ctx, assets[1], false, W);
+    drawPalm(ctx, assets[1], true, W);
+    ctx.lineWidth = 12; ctx.strokeStyle = navy; ctx.strokeRect(6, 6, W - 12, H - 12);
+    ctx.lineWidth = 3; ctx.strokeStyle = cream; ctx.strokeRect(16, 16, W - 32, H - 32);
+    ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    ctx.font = "800 54px " + M;
+    ctx.fillStyle = navy; ctx.fillText("ASISTENCIA CONFIRMADA", W / 2 - 3, 126);
+    ctx.fillStyle = yellow; ctx.fillText("ASISTENCIA CONFIRMADA", W / 2, 123);
+    ["--blue", "--cream", "--yellow", "--red", "--navy"].forEach(function (v, i) {
+      ctx.fillStyle = cssVar(v); ctx.fillRect(W / 2 - 150 + i * 60, 158, 54, 14);
+      ctx.lineWidth = 2; ctx.strokeStyle = black; ctx.strokeRect(W / 2 - 150 + i * 60, 158, 54, 14);
+    });
+    ctx.fillStyle = "rgba(16,45,59,0.88)"; ctx.fillRect(W / 2 - 400, 218, 800, 170);
+    ctx.lineWidth = 3; ctx.strokeStyle = cream; ctx.strokeRect(W / 2 - 400, 218, 800, 170);
+    var label = name, size = 132; ctx.font = size + "px " + D;
+    var tw = ctx.measureText(label).width; if (tw > 720) { size = Math.max(36, Math.floor(size * 720 / tw)); ctx.font = size + "px " + D; }
+    ctx.fillStyle = navy; ctx.fillText(label, W / 2 + 5, 337);
+    ctx.fillStyle = cream; ctx.fillText(label, W / 2, 332);
+    ctx.font = "800 40px " + M;
+    ctx.fillStyle = navy; ctx.fillText(String(C.title || "").toUpperCase(), W / 2 + 3, 452);
+    ctx.fillStyle = yellow; ctx.fillText(String(C.title || "").toUpperCase(), W / 2, 449);
+    ctx.font = "700 32px " + M;
+    ctx.fillStyle = navy; ctx.fillText(String(C.whenText || "").toUpperCase(), W / 2 + 3, 511);
+    ctx.fillStyle = cream; ctx.fillText(String(C.whenText || "").toUpperCase(), W / 2, 508);
+    ctx.font = "600 26px " + M;
+    ctx.fillStyle = navy; ctx.fillText("ID DE REGISTRO · " + id, W / 2 + 3, 576);
+    ctx.fillStyle = cream; ctx.fillText("ID DE REGISTRO · " + id, W / 2, 573);
     return new Promise(function (ok, no) { cv.toBlob(function (b) { b ? ok(b) : no(new Error("toBlob")); }, "image/png"); });
   }
   function buildPreview(name, id) {
     revokePreview();
-    return fontsReady().then(function (dtmf) { return drawCard(name, id, dtmf); }).then(function (blob) {
+    return Promise.all([fontsReady(), loadCardAssets()]).then(function (r) { return drawCard(name, id, r[0], r[1]); }).then(function (blob) {
       if (panel.hidden || receipt.hidden) return;
       blobUrl = URL.createObjectURL(blob);
       preview.alt = "Invitación confirmada de " + name + ", ID " + id;

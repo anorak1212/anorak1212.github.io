@@ -1,9 +1,9 @@
 # Paquete invitacion
-# Generado: 2026-11-29 23:49:41
+# Generado: 2026-11-30 00:17:17
 # Origen: invitacion.html
 
 6bdb29176ea45763f335d5c7b60ec883feb814355584a02fa865a070038432b7  .gitignore
-11c71aa0a9265687393068b9ee4583328952aef3bda6fad048ce34d7ffcf6a6d  README.md
+cd6998ffb993c0909a1e521ac4ed3b07a39527de83dff5fc52d6fee75dedffd2  README.md
 e9d4b1ee1440bb09a859d1528aecbc17b4d24b859bbb1f236f9ecf4910159f90  assets/audio/LEEME.txt
 b557c4269d7302b16be48f1c516498418a326a915baaa831a1aba91678a89fa1  assets/audio/NOMBRES.txt
 6337d86fd5026838ef9dd6cc02c10a3fae2069bdba1f0e001bb06617d3cdec9f  assets/audio/musica-01.mp3
@@ -27,7 +27,7 @@ ff7cb1be774a2092268d51f67946b85b98157f271308742b02791a4cb7bf6e37  assets/audio/m
 2ef84b5c859ed061f6839614992a0c53a464ae099fee0c0f0543358e94dae0db  assets/audio/musica-19.mp3
 77f809c39fb6331ca0adf816a479236aa8dc2f856b50cb3264c12572bd1b08e0  assets/css/fonts.css
 21c15a38679988598c61ed4d6340015a8fbee0c0f088790fe5f3ea926a5086a2  assets/css/styles.css
-ced3778bd2f1db27c0a6ff68c76ec6354e0280de31d4baf055de7a1e19d1901d  assets/docs/el-ultimo-baile.ics
+fde55af338909b2c9da10977bb410a3895b3dc59494b65efe8ca1eeac2a1cee3  assets/docs/el-ultimo-baile.ics
 daa852f41b9fad77d6d6f2944f2e94dd4dcd3e2a9fd8467dabe774af3f830add  assets/docs/ubicacion.kml
 f8a28880cf0afce4531d02af2da2b3120e9743720f9f3808e0d0b4448315b106  assets/fonts/DtMF-Regular.ttf
 8c70bd79af2d74b4fce0eef47beda62ad3019b70e9117b1ca9a9e6ae6afd8ff7  assets/fonts/LICENSE-DTMF.txt
@@ -74,7 +74,7 @@ e304de21e7345c6477426305b0864cee671475ef7e24e1c62f370074156b74b6  assets/js/intr
 ffc3982c86250f3e5c954f696d5756f4e212408d6084db8e05fe9e039e81768e  assets/js/music.js
 cd7da4a129f6632d1f202fc2bc7e476931f844c88a2d84df1f418a1bb9f828d4  assets/js/name-filter.js
 9e4cabd897d633b20dd0d0306a6ee3fef19b183bdb4004ac786aaa90b11c27ab  assets/js/reveal.js
-8c154f59e726d353316a0a6bf3fac43c81c99aae4c9d7d30d0d1362c136621e2  assets/js/rsvp.js
+76be166c0e3a2c2b5f09e91b9f070acd34b277333602fc64651fa1480e6a1e90  assets/js/rsvp.js
 6e94ee53fad8f65ba3964cc95c1084f9a539955f0460f2c9504bf2945253e1a2  assets/js/spotify-audio.js
 f70614e015ca41c634f5543bb989bee0c874107e08faf3086e63e1f31fffb915  index.html
 f9b9870eff07c3cf60e8feeea9666032d4f57edbbab88454ae4bd6824ff75100  tests/calendar.test.mjs
